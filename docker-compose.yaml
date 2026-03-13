@@ -1,0 +1,27 @@
+version: "3" #параметр устарел, прописываем тк сервера работают обычно на старых версиях, и там могут быть старые версии докеры
+services:
+  api:
+    restart: always #поднимаем всегда
+    build: ./api
+    ports:
+      - "5555:5000" #апи на фронтенд. джс обращется по внешним портам поэтому 5555
+  frontend:
+    restart: always #поднимаем всегда
+    build: ./frontend
+    ports:
+      - "7394:8954" #все равно какой первый порт
+  mysql:
+    restart: always
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: time_db
+    volumes:
+      - mysql_data_time:/var/lib/mysql
+  adminer:
+    restart: always
+    image: adminer
+    ports:
+      - "3219:8080"
+volumes:
+  mysql_data_time:
